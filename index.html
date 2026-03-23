@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>筋肉タワー / Muscle Tower - MuscleLove</title>
+    <meta name="description" content="筋肉美女でタワーを積み上げろ！タイミングよくタップしてブロックを積もう！MuscleLove presents Muscle Tower!">
+    <meta property="og:title" content="筋肉タワー / Muscle Tower - MuscleLove">
+    <meta property="og:description" content="筋肉美女でタワーを積み上げろ！Stack muscle girl blocks to build the tallest tower!">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen active">
+        <div class="title-content">
+            <h1 class="game-title">
+                <span class="title-jp">筋肉タワー</span>
+                <span class="title-en">Muscle Tower</span>
+            </h1>
+            <p class="subtitle">タイミングよくタップしてブロックを積み上げろ！<br>Stack blocks with perfect timing!</p>
+            <div class="tower-preview">🏗️💪</div>
+            <button id="start-btn" class="btn btn-primary">
+                <span>ゲームスタート / START</span>
+            </button>
+            <div class="brand">
+                <span class="brand-name">MuscleLove</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div id="game-hud">
+            <div class="hud-left">
+                <div class="floor-counter">
+                    <span id="floor-label">🏢</span>
+                    <span id="floor-count">0</span>
+                    <span id="floor-unit">階 / Floor</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="perfect-counter">
+                    <span id="perfect-icon">⭐</span>
+                    <span id="perfect-label">Perfect:</span>
+                    <span id="perfect-count">0</span>
+                </div>
+                <div class="streak-counter">
+                    <span id="streak-label">🔥 Streak:</span>
+                    <span id="streak-count">0</span>
+                </div>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="perfect-popup" class="popup hidden">Perfect! ✨</div>
+        <div id="tap-hint" class="tap-hint hidden">TAP! 👆</div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+        <div class="result-content">
+            <h2 class="result-title">
+                <span class="result-jp">ゲームオーバー</span>
+                <span class="result-en">Game Over</span>
+            </h2>
+            <div class="result-stats">
+                <div class="stat-item stat-main">
+                    <span class="stat-label">到達階数 / Floors</span>
+                    <span id="result-floor" class="stat-value">0</span>
+                    <span class="stat-suffix">階</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">パーフェクト / Perfects</span>
+                    <span id="result-perfect" class="stat-value">0</span>
+                    <span class="stat-suffix">回</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">最大連続 / Best Streak</span>
+                    <span id="result-streak" class="stat-value">0</span>
+                    <span class="stat-suffix">連続</span>
+                </div>
+            </div>
+            <div class="result-rank" id="result-rank"></div>
+            <div class="result-buttons">
+                <button id="retry-btn" class="btn btn-primary">もう一度 / Retry</button>
+                <a id="share-btn" class="btn btn-share" href="#" target="_blank">
+                    𝕏 でシェア / Share on 𝕏
+                </a>
+            </div>
+            <div class="patreon-cta">
+                <p>もっと筋肉美女を見たい？ / Want more muscle girls?</p>
+                <a href="https://www.patreon.com/cw/MuscleLove" target="_blank" rel="noopener" class="btn btn-patreon">
+                    MuscleLove on Patreon 💪
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
